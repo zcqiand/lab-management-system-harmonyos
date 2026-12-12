@@ -6,7 +6,6 @@ import { RequirementValueType } from './RequirementValueType';
 import { RequirementVerificationStatus } from './RequirementVerificationStatus';
 
 export interface TechnicalRequirement {
-  tenantId: string;
   inspectionObjectCode: string;
   inspectionParameterCode: string;
   judgmentStandardCode: string;

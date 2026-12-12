@@ -4,5 +4,5 @@ export interface ParamInterfaceLink {
   inspectionParameterCode: string;
   paramInterfaceCode: string;
   reportNameCode?: string;
-  config?: Map<string, string>;
+  inspectionStandardCode?: string;
 }

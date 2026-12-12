@@ -1,5 +1,7 @@
 // 本文件由 harmonyos-api-gen 生成，禁手改；regen 先删后写（幂等字节级，无时间戳）。
 
+import { RetestMode } from './RetestMode';
+
 export interface UpdateSampleReceiptRequest {
   contractId?: string;
   commissionCode?: string;
@@ -27,6 +29,7 @@ export interface UpdateSampleReceiptRequest {
   testStartDate?: string;
   testEndDate?: string;
   originalRecordNo?: string;
+  retestMode?: RetestMode;
   remark?: string;
   judgmentBasis?: Array<string>;
   testingBasis?: Array<string>;

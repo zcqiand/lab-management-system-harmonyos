@@ -382,7 +382,7 @@ struct Index {
         List() {
           ForEach(this.calcMethods, (item: CalculationMethod) => {
             ListItem() {
-              Text(`${item.inspectionObjectCode}/${item.inspectionParameterCode} · ${item.algorithmType} · 试件 ${item.specimenCount}`)
+              Text(`${item.inspectionObjectCode}/${item.inspectionParameterCode} · ${item.algorithmType}`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -451,7 +451,7 @@ struct Index {
           }, (item: InspectionStandard) => item.code)
           ForEach(this.paramInterfaces, (item: ParamInterface) => {
             ListItem() {
-              Text(`界面 ${item.componentPath}（${item.code}）`)
+              Text(`界面 ${item.name ?? item.code}（${item.code}）`)
                 .fontSize(13)
                 .width('100%')
             }

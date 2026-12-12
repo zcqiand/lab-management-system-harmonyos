@@ -3,6 +3,7 @@
 import { FlowHistoryEntry } from './FlowHistoryEntry';
 import { FlowStatus } from './FlowStatus';
 import { ReceiptResult } from './ReceiptResult';
+import { RetestMode } from './RetestMode';
 
 export interface SampleReceipt {
   id: string;
@@ -33,6 +34,7 @@ export interface SampleReceipt {
   testStartDate?: string;
   testEndDate?: string;
   originalRecordNo?: string;
+  retestMode?: RetestMode;
   remark?: string;
   judgmentBasis?: Array<string>;
   testingBasis?: Array<string>;

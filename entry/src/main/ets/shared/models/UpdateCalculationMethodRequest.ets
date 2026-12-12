@@ -4,9 +4,7 @@ import { CalculationAlgorithmType } from './CalculationAlgorithmType';
 
 export interface UpdateCalculationMethodRequest {
   testingStandardCode?: string;
-  reportNameCode?: string;
   algorithmType?: CalculationAlgorithmType;
-  specimenCount?: number;
   formula?: string;
   conditions?: string;
   roundingRule?: string;

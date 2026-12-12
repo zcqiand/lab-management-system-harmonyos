@@ -6,9 +6,7 @@ export interface CreateCalculationMethodRequest {
   inspectionObjectCode: string;
   inspectionParameterCode: string;
   testingStandardCode?: string;
-  reportNameCode?: string;
   algorithmType?: CalculationAlgorithmType;
-  specimenCount?: number;
   formula?: string;
   conditions?: string;
   roundingRule?: string;

@@ -5,10 +5,6 @@ import { InspectionParameterSourceType } from './InspectionParameterSourceType';
 export interface CreateInspectionParameterRequest {
   code: string;
   name: string;
-  rawName: string;
-  canonicalName: string;
-  methodText?: string;
-  aliases?: Array<string>;
   unit?: string;
   sourceType?: InspectionParameterSourceType;
   sortOrder?: number;

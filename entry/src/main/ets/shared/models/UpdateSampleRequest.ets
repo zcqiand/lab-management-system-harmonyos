@@ -16,8 +16,6 @@ export interface UpdateSampleRequest {
   supplyUnit?: string;
   arrivalDate?: string;
   samplingDate?: string;
-  curingCondition?: string;
-  age?: string;
   ext?: Map<string, string>;
   remark?: string;
 }

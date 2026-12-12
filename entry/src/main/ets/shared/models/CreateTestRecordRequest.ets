@@ -4,7 +4,7 @@ export interface CreateTestRecordRequest {
   sampleId: string;
   parameterCode: string;
   standardCode?: string;
-  requirementCode?: string;
+  ext?: Map<string, string>;
   requirement: string;
   result: string;
   verdict?: string;

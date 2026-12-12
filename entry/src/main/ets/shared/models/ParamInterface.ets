@@ -3,10 +3,8 @@
 export interface ParamInterface {
   code: string;
   name?: string;
-  componentPath: string;
   description?: string;
-  isOfficial?: boolean;
-  sortOrder: number;
+  version: number;
   config?: Map<string, string>;
   createdAt: string;
   updatedAt: string;
