@@ -1,6 +1,6 @@
 # lab 建築工事ラボ管理システム（HarmonyOS ArkTS 版）
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 lab 建築工事ラボ管理システム（HarmonyOS ArkTS 版）（`lab-management-system-harmonyos`）——システム位置づけの一文（未定）。
 
