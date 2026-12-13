@@ -2,7 +2,6 @@
 
 export interface InspectionGrade {
   code: string;
-  tenantId: string;
   inspectionObjectCode?: string;
   name: string;
   remark?: string;

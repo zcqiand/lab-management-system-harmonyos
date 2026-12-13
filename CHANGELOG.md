@@ -3,6 +3,10 @@
 格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 ## [Unreleased]
+- chore(gen-shared regen 码表批② tenantId 摘键波·2026-12-13)：shared 4d42191 四码表
+  （InspectionBrand/Model/Spec/Grade）required tenantId 摘除（平台级全局共享，DB 无 tenant_id 列）
+  → harmonyos-api-gen regen shared/ 190 文件，diff 形状=四码表模型各去 1 行 tenantId 键，零手写修。
+  gate exit 0。兄弟仓同步：react/android/swift 二遍 regen 随本波各自批提交。
 - chore(gen-shared regen 镜像波浪·2026-12-12 + 手写区退役字段跟随)：shared tsp/models 中文 @doc 补齐
   （shared 8546aa6+d44bfed）→ harmonyos-api-gen regen entry/src/main/ets/shared/ 193 文件
   （28 新增 calc/print 域+3 删 ext_field_def 族+162 修改 description/字段退役增量）。随批手写区

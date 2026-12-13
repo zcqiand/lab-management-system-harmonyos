@@ -2,7 +2,6 @@
 
 export interface InspectionSpec {
   code: string;
-  tenantId: string;
   inspectionObjectCode?: string;
   name: string;
   remark?: string;
