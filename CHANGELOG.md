@@ -3,6 +3,14 @@
 格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 ## [Unreleased]
+- feat(M06/M04 直连 rules 接线·REQ-2026-044 批④)：SSOT 回归 shared（ADR-0062）后 M06/M04 client 调用地址补 rules 分流——
+  AppConfig 增 RULES_API_BASE_URL fail-fast 解析（红→绿三测在册：非 JSON/缺失空/trim 回显，Fn.test.ets 21 绿）、
+  Session.configure 第二 ApiClient（M06/M04 六 API：Catalog/ReportNames/CalculationMethods/
+  TechnicalRequirements/InspectionDictionary/ParamInterfaces 挂 rules；auth/contracts/receipts/
+  samples/test-records/summary 留 lab）、rawfile config.json 补 `RULES_API_BASE_URL: http://127.0.0.1:5214`
+  （dev 真值，prod 随包另配）。生成面零改动（shared 全量 spec regen 零 diff，全量 client 形状保持）。
+  gate L0-L5 全绿。兄弟仓同批：android（批③ 已分流）/flutter（批③ 已分流）/react/vue/angular/
+  react-native/nextjs（transport 层 rules-dispatch 已分流，本批只换生成源）。
 - chore(gen-shared regen 码表批② tenantId 摘键波·2026-12-13)：shared 4d42191 四码表
   （InspectionBrand/Model/Spec/Grade）required tenantId 摘除（平台级全局共享，DB 无 tenant_id 列）
   → harmonyos-api-gen regen shared/ 190 文件，diff 形状=四码表模型各去 1 行 tenantId 键，零手写修。

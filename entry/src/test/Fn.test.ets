@@ -2,7 +2,7 @@
 // 本文件全是工程设施测试（锚点直测 + AppConfig fail-fast 纯函数直测），一律不挂业务 ID
 // ——挂假 ID 会在 L5 悬空（tree 里无此 ID）。业务测试进 Phase 1 再来，先补功能清单后写测试。
 import { describe, it, expect } from '@ohos/hypium';
-import { parseApiBaseUrl } from '../main/ets/config/AppConfig';
+import { parseApiBaseUrl, parseRulesBaseUrl } from '../main/ets/config/AppConfig';
 // 会话状态机（工程设施测试，锚点留空——SessionState 是会话管道非业务功能；
 // 业务测试待功能树扩面后按 ID 挂）。只 import 生成模型（纯类型面），
 // 不触 runtime/@ohos——保持本地单测无设备依赖。
@@ -48,6 +48,41 @@ export function fnSuite(): void {
     it('parseApiBaseUrl returns trimmed url when configured', 0, () => {
       expect(parseApiBaseUrl('{"API_BASE_URL": " http://localhost:5104 "}'))
         .assertEqual('http://localhost:5104');
+    });
+  });
+  describe('app_config_rules_fail_fast', () => {
+    // REQ-2026-044 批④：M06/M04 client 调用地址=rules 服务（同批③ android/flutter 形状）。
+    // fn:
+    it('parseRulesBaseUrl throws when rawfile config is not JSON', 0, () => {
+      let threw = false;
+      try {
+        parseRulesBaseUrl('not-json');
+      } catch {
+        threw = true;
+      }
+      expect(threw).assertTrue();
+    });
+    // fn:
+    it('parseRulesBaseUrl throws when RULES_API_BASE_URL missing or empty（fail-fast 禁默认值兜底）', 0, () => {
+      let threwMissing = false;
+      let threwEmpty = false;
+      try {
+        parseRulesBaseUrl('{"API_BASE_URL": "http://127.0.0.1:5205"}');
+      } catch {
+        threwMissing = true;
+      }
+      try {
+        parseRulesBaseUrl('{"API_BASE_URL": "http://127.0.0.1:5205", "RULES_API_BASE_URL": "  "}');
+      } catch {
+        threwEmpty = true;
+      }
+      expect(threwMissing).assertTrue();
+      expect(threwEmpty).assertTrue();
+    });
+    // fn:
+    it('parseRulesBaseUrl returns trimmed url when configured', 0, () => {
+      expect(parseRulesBaseUrl('{"API_BASE_URL": "http://127.0.0.1:5205", "RULES_API_BASE_URL": " http://127.0.0.1:5214 "}'))
+        .assertEqual('http://127.0.0.1:5214');
     });
   });
 }

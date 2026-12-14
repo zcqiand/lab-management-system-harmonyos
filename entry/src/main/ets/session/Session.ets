@@ -1,5 +1,7 @@
 // 会话装配（runtime 接线面，不进本地单测——本文件 import runtime/@ohos）。
 //   - base URL 走 AppConfig.parseApiBaseUrl（rawfile config.json，fail-fast 禁兜底）
+//   - M06/M04 域（码表/检测字典/参数界面等）走 parseRulesBaseUrl 第二 client 直连
+//     rules 服务（REQ-2026-044 批④，同批③ android rulesBaseUrl / flutter 形状）
 //   - lab 原生登录（AuthApi.login）由后端代理 saas IdP（AuthService：密码路径走服务账号登 saas），
 //     本仓无 clientId 面；SSO 回调链后置（家族档案：SSO 形态 Phase 1+）
 import { ApiClient } from 'harmonyos-api-runtime';
@@ -27,7 +29,7 @@ import { Contract } from '../shared/models/Contract';
 import { CreateContractRequest } from '../shared/models/CreateContractRequest';
 import { UpdateContractRequest } from '../shared/models/UpdateContractRequest';
 import { assembleCreateContract, assembleUpdateContract, ensureContractId, ContractForm } from '../forms/ContractForms';
-import { parseApiBaseUrl } from '../config/AppConfig';
+import { parseApiBaseUrl, parseRulesBaseUrl } from '../config/AppConfig';
 import { SessionState, MemoryTokenStore } from './SessionState';
 
 export class Session {
@@ -49,17 +51,22 @@ export class Session {
     this.state = new SessionState(new MemoryTokenStore());
   }
 
-  // rawfile config.json 原文进，fail-fast 解析（API_BASE_URL 缺失即抛）
+  // rawfile config.json 原文进，fail-fast 解析（API_BASE_URL/RULES_API_BASE_URL 缺失即抛）。
+  // M06/M04 六 API（Catalog=inspection-catalog / ReportNames / CalculationMethods /
+  // TechnicalRequirements / InspectionDictionary / ParamInterfaces）挂 rules client；
+  // 业务域（auth/contracts/receipts/samples/test-records/summary）留 lab client。
   configure(rawConfig: string): void {
     const baseUrl = parseApiBaseUrl(rawConfig);
+    const rulesBaseUrl = parseRulesBaseUrl(rawConfig);
     const client = new ApiClient(baseUrl, () => this.state.tokenProvider());
+    const rulesClient = new ApiClient(rulesBaseUrl, () => this.state.tokenProvider());
     this.authApi = new AuthApi(client);
-    this.catalogApi = new CatalogApi(client);
-    this.reportNamesApi = new ReportNamesApi(client);
-    this.calculationMethodsApi = new CalculationMethodsApi(client);
-    this.technicalRequirementsApi = new TechnicalRequirementsApi(client);
-    this.inspectionDictionaryApi = new InspectionDictionaryApi(client);
-    this.paramInterfacesApi = new ParamInterfacesApi(client);
+    this.catalogApi = new CatalogApi(rulesClient);
+    this.reportNamesApi = new ReportNamesApi(rulesClient);
+    this.calculationMethodsApi = new CalculationMethodsApi(rulesClient);
+    this.technicalRequirementsApi = new TechnicalRequirementsApi(rulesClient);
+    this.inspectionDictionaryApi = new InspectionDictionaryApi(rulesClient);
+    this.paramInterfacesApi = new ParamInterfacesApi(rulesClient);
     this.contractsApi = new ContractsApi(client);
     this.receiptsApi = new ReceiptsApi(client);
     this.samplesApi = new SamplesApi(client);
