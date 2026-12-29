@@ -3,10 +3,14 @@
 export interface InspectionReportName {
   code: string;
   name: string;
+  nameI18n?: Map<string, string>;
   fullName?: string;
+  fullNameI18n?: Map<string, string>;
   templatePath?: string;
   summaryName?: string;
+  summaryNameI18n?: Map<string, string>;
   description?: string;
+  descriptionI18n?: Map<string, string>;
   sortOrder: number;
   createdAt: string;
   updatedAt: string;

@@ -5,6 +5,7 @@ import { InspectionStandardStatus } from './InspectionStandardStatus';
 export interface InspectionStandard {
   code: string;
   name: string;
+  nameI18n?: Map<string, string>;
   version?: string;
   status: InspectionStandardStatus;
   sourceDocumentId?: string;

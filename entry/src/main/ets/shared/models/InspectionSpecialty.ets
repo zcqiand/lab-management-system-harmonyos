@@ -4,6 +4,7 @@ export interface InspectionSpecialty {
   code: string;
   officialNo: string;
   name: string;
+  nameI18n?: Map<string, string>;
   isOfficial: boolean;
   enabled: boolean;
   sortOrder: number;

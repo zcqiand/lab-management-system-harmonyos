@@ -7,4 +7,5 @@ export interface ObjectStandardLink {
   inspectionStandardCode: string;
   role: InspectionStandardRole;
   remark?: string;
+  remarkI18n?: Map<string, string>;
 }

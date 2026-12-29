@@ -4,7 +4,9 @@ export interface InspectionGrade {
   code: string;
   inspectionObjectCode?: string;
   name: string;
+  nameI18n?: Map<string, string>;
   remark?: string;
+  remarkI18n?: Map<string, string>;
   sortOrder: number;
   createdAt: string;
   updatedAt: string;

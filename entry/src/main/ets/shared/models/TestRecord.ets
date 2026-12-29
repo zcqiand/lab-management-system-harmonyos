@@ -8,6 +8,7 @@ export interface TestRecord {
   standardCode?: string;
   ext: Map<string, string>;
   requirement: string;
+  requirementI18n?: Map<string, string>;
   result: string;
   verdict?: string;
   createdAt: string;

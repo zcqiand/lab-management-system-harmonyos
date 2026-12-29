@@ -8,4 +8,5 @@ export interface ObjectParameterLink {
   qualificationLevel: QualificationLevel;
   sourcePage?: number;
   remark?: string;
+  remarkI18n?: Map<string, string>;
 }

@@ -16,10 +16,12 @@ export interface TechnicalRequirement {
   targetValue?: string;
   expression?: string;
   unit?: string;
+  unitI18n?: Map<string, string>;
   comparison: RequirementComparison;
   judgmentMode: RequirementJudgmentMode;
   verificationStatus: RequirementVerificationStatus;
   clause?: string;
+  clauseI18n?: Map<string, string>;
   sourcePage?: number;
   sourceHash?: string;
   brand?: string;
@@ -28,6 +30,7 @@ export interface TechnicalRequirement {
   spec?: string;
   sieve?: string;
   remark?: string;
+  remarkI18n?: Map<string, string>;
   sortOrder: number;
   createdAt: string;
   updatedAt: string;

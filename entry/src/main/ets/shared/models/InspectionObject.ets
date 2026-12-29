@@ -5,7 +5,9 @@ export interface InspectionObject {
   inspectionSpecialtyCode: string;
   sourceProjectNo: string;
   sourceProjectName: string;
+  sourceProjectNameI18n?: Map<string, string>;
   name: string;
+  nameI18n?: Map<string, string>;
   isOptionalForQualification: boolean;
   isOfficial: boolean;
   enabled: boolean;

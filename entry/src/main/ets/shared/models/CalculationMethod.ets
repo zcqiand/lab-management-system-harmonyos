@@ -10,7 +10,9 @@ export interface CalculationMethod {
   formula?: string;
   conditions?: string;
   roundingRule?: string;
+  roundingRuleI18n?: Map<string, string>;
   remark?: string;
+  remarkI18n?: Map<string, string>;
   sortOrder: number;
   createdAt: string;
   updatedAt: string;

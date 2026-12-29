@@ -3,7 +3,9 @@
 export interface ReportNameInterface {
   code: string;
   name?: string;
+  nameI18n?: Map<string, string>;
   description?: string;
+  descriptionI18n?: Map<string, string>;
   version: number;
   config?: Map<string, string>;
   createdAt: string;
