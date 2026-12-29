@@ -26,6 +26,7 @@ import { session } from '../session/Session';
 import { DEFAULT_LOCALE, LOCALES, Locale, translate } from '../i18n/Messages';
 import { LocaleStore } from '../i18n/LocaleStore';
 import { PreferencesKeyValueStorage } from '../i18n/LocalePrefs';
+import { pickI18n } from '../i18n/PickI18n';
 
 @Entry
 @Component
@@ -398,7 +399,7 @@ struct Index {
             ForEach(this.brands.items, (item: InspectionBrand) => {
               ListItem() {
                 Column({ space: 2 }) {
-                  Text(`${item.code} · ${item.name}`)
+                  Text(`${item.code} · ${pickI18n(item.name, item.nameI18n, this.localeCode)}`)
                     .fontSize(14)
                     .fontWeight(FontWeight.Medium)
                   Text(item.remark !== undefined ? item.remark : '—')
@@ -424,7 +425,7 @@ struct Index {
         List() {
           ForEach(this.reportNames, (item: InspectionReportName) => {
             ListItem() {
-              Text(`${item.code} · ${item.name}`)
+              Text(`${item.code} · ${pickI18n(item.name, item.nameI18n, this.localeCode)}`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -469,7 +470,7 @@ struct Index {
         List() {
           ForEach(this.specialties, (item: InspectionSpecialty) => {
             ListItem() {
-              Text(`专业 ${item.officialNo} · ${item.name}（${item.code}${item.enabled ? '' : ' · 停用'}）`)
+              Text(`专业 ${item.officialNo} · ${pickI18n(item.name, item.nameI18n, this.localeCode)}（${item.code}${item.enabled ? '' : ' · 停用'}）`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -477,7 +478,7 @@ struct Index {
           }, (item: InspectionSpecialty) => item.code)
           ForEach(this.objects, (item: InspectionObject) => {
             ListItem() {
-              Text(`对象 ${item.name}（${item.code} · ${item.inspectionSpecialtyCode}）`)
+              Text(`对象 ${pickI18n(item.name, item.nameI18n, this.localeCode)}（${item.code} · ${item.inspectionSpecialtyCode}）`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -492,7 +493,7 @@ struct Index {
         List() {
           ForEach(this.parameters, (item: InspectionParameter) => {
             ListItem() {
-              Text(`参数 ${item.name}（${item.code}${item.unit !== undefined ? ` · ${item.unit}` : ''}）`)
+              Text(`参数 ${pickI18n(item.name, item.nameI18n, this.localeCode)}（${item.code}${item.unit !== undefined ? ` · ${pickI18n(item.unit, item.unitI18n, this.localeCode)}` : ''}）`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -500,7 +501,7 @@ struct Index {
           }, (item: InspectionParameter) => item.code)
           ForEach(this.standards, (item: InspectionStandard) => {
             ListItem() {
-              Text(`标准 ${item.name}（${item.code}${item.version !== undefined ? ` ${item.version}` : ''} · ${item.status}）`)
+              Text(`标准 ${pickI18n(item.name, item.nameI18n, this.localeCode)}（${item.code}${item.version !== undefined ? ` ${item.version}` : ''} · ${item.status}）`)
                 .fontSize(13)
                 .width('100%')
             }
@@ -508,7 +509,7 @@ struct Index {
           }, (item: InspectionStandard) => item.code)
           ForEach(this.paramInterfaces, (item: ParamInterface) => {
             ListItem() {
-              Text(`界面 ${item.name ?? item.code}（${item.code}）`)
+              Text(`界面 ${pickI18n(item.name ?? item.code, item.nameI18n, this.localeCode)}（${item.code}）`)
                 .fontSize(13)
                 .width('100%')
             }
