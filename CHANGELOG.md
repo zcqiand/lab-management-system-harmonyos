@@ -3,6 +3,7 @@
 格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
 ## [Unreleased]
+- feat(i18n): 六语 UI 界面语言（zh-CN / zh-TW / en / ja / de / es，2026-12-27 多语言镜像波）——新增零依赖 `entry/src/main/ets/i18n/Messages.ets`（Locale 六语/LOCALES 顺序与原生名/DEFAULT_LOCALE/translate 缺失回退 zh-CN 再回键名 + `{param}` 占位符替换）、`LocaleStore.ets`（存储键 `lab.locale`，非法存量值自愈删除、空值回退默认不写入，MemoryKeyValueStorage 供单测）、`LocalePrefs.ets`（ArkData Preferences 适配器）；Index.ets 登录区用户名/密码/登录按钮/登录中全量翻译，登录按钮下方新增紧凑 Row（标签 ellipsis + Select 六语下拉），aboutToAppear 读取并持久化语言偏好；新增 `entry/src/test/I18n.test.ets` 9 测（空 `// fn:` 工程设施测试，接入 List.test.ets）。无新增依赖，gate L0-L5 全绿。
 - feat(M06/M04 直连 rules 接线·REQ-2026-044 批④)：SSOT 回归 shared（ADR-0062）后 M06/M04 client 调用地址补 rules 分流——
   AppConfig 增 RULES_API_BASE_URL fail-fast 解析（红→绿三测在册：非 JSON/缺失空/trim 回显，Fn.test.ets 21 绿）、
   Session.configure 第二 ApiClient（M06/M04 六 API：Catalog/ReportNames/CalculationMethods/

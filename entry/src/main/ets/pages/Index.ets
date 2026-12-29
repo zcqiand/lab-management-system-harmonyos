@@ -23,6 +23,9 @@ import { SummaryData } from '../shared/models/SummaryData';
 import { SummaryColumn } from '../shared/models/SummaryColumn';
 import { ContractForm } from '../forms/ContractForms';
 import { session } from '../session/Session';
+import { DEFAULT_LOCALE, LOCALES, Locale, translate } from '../i18n/Messages';
+import { LocaleStore } from '../i18n/LocaleStore';
+import { PreferencesKeyValueStorage } from '../i18n/LocalePrefs';
 
 @Entry
 @Component
@@ -59,6 +62,8 @@ struct Index {
   @State formProjectLocation: string = '';
   @State formStatus: string = '';
   @State editingContractId: string = '';
+  @State localeCode: Locale = DEFAULT_LOCALE;
+  private localeStore: LocaleStore | null = null;
 
   private async ensureConfigured(): Promise<void> {
     if (this.loggedIn) {
@@ -304,6 +309,41 @@ struct Index {
     }
   }
 
+  aboutToAppear(): void {
+    const ctx = getContext(this) as common.UIAbilityContext;
+    this.localeStore = new LocaleStore(new PreferencesKeyValueStorage(ctx));
+    this.localeCode = this.localeStore.hydrate();
+  }
+
+  private selectLocale(index: number): void {
+    if (index < 0 || index >= LOCALES.length) {
+      return;
+    }
+    const next: Locale = LOCALES[index].locale;
+    this.localeCode = next;
+    const store = this.localeStore;
+    if (store !== null) {
+      store.select(next);
+    }
+  }
+
+  private localeIndex(): number {
+    for (let i = 0; i < LOCALES.length; i++) {
+      if (LOCALES[i].locale === this.localeCode) {
+        return i;
+      }
+    }
+    return 0;
+  }
+
+  private localeOptions(): SelectOption[] {
+    const options: SelectOption[] = [];
+    for (let i = 0; i < LOCALES.length; i++) {
+      options.push({ value: LOCALES[i].displayName });
+    }
+    return options;
+  }
+
   build() {
     Scroll() {
       Column({ space: 12 }) {
@@ -315,23 +355,40 @@ struct Index {
         .opacity(0.6)
 
       if (!this.loggedIn) {
-        TextInput({ placeholder: '用户名', text: this.username })
+        TextInput({ placeholder: translate(this.localeCode, 'login.username'), text: this.username })
           .width('80%')
           .onChange((v: string) => {
             this.username = v;
           })
-        TextInput({ placeholder: '密码', text: this.password })
+        TextInput({ placeholder: translate(this.localeCode, 'login.password'), text: this.password })
           .type(InputType.Password)
           .width('80%')
           .onChange((v: string) => {
             this.password = v;
           })
-        Button(this.busy ? '登录中…' : '登录')
+        Button(this.busy
+          ? translate(this.localeCode, 'login.submitting')
+          : translate(this.localeCode, 'login.submit'))
           .width('80%')
           .enabled(!this.busy)
           .onClick(() => {
             this.doLogin();
           })
+        Row({ space: 8 }) {
+          Text(translate(this.localeCode, 'language.switch'))
+            .fontSize(12)
+            .opacity(0.6)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Select(this.localeOptions())
+            .selected(this.localeIndex())
+            .value(LOCALES[this.localeIndex()].displayName)
+            .onSelect((index: number) => {
+              this.selectLocale(index);
+            })
+        }
+        .width('80%')
       } else {
         Text(`检验品牌（共 ${this.brands !== null ? this.brands.total : 0} 条）`)
           .fontSize(16)
