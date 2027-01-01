@@ -1,7 +1,7 @@
 {
-  "api_synced_sha": "f8ba5feeded2bcca3d25040b3423072da0d3d43b",
-  "api_synced_at": "2026-12-29T11:09:24.703611+00:00",
+  "api_synced_sha": "08886498f2c9932da275e0fefdadaaf028a2f434",
+  "api_synced_at": "2027-01-01T11:41:41.972329+00:00",
   "api_synced_cmd": "gen-shared.sh",
-  "shared_sha": "f8ba5feeded2bcca3d25040b3423072da0d3d43b",
+  "shared_sha": "08886498f2c9932da275e0fefdadaaf028a2f434",
   "consumer_repo": "lab-management-system-harmonyos"
 }
